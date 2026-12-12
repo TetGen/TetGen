@@ -1,5 +1,65 @@
 # TetGen: Release Notes
 
+## Version 1.5.2 (December 13, 2026)
+
+Maintenance release of this repository on top of upstream TetGen 1.5.1,
+carrying large-mesh integer-overflow fixes and a CMake/CTest test
+infrastructure.
+
+-   Fixed integer overflow in memory allocation: item numbers are now cast
+    to `size_t` before being multiplied by the item size at all allocation
+    sites in `tetgen.cxx`. For large item counts the product `num_items *
+    sizeof(item)` could exceed the integer range, yielding an undersized
+    allocation and a segfault. (Backport of upstream commit `e51f0d6`, made
+    against the 1.6.x sources, to the 1.5 sources. Reported-by: Deus Rex
+    research team.)
+-   `tetgenio::outelements()`: the point and attribute indices are now
+    `size_t`. This prevents a segfault when writing the output arrays for a
+    100,000,000-point convex hull. (Backport of upstream commit `3767f1c`;
+    fixes https://github.com/JuliaGeometry/TetGen.jl/issues/66.)
+-   Added a CTest-based regression test infrastructure:
+    `cmake/run_tetgen_test.cmake` is a pure-CMake test wrapper (no POSIX
+    shell dependency; exit codes 3, 4, 5 and 10 are reported as SKIPPED).
+    The regression input meshes are cloned from the TetGenTests repository
+    (`TESTFILES_REPO` cache variable, branch selectable via
+    `TESTFILES_BRANCH`), the per-test timeout is configurable via
+    `TETGEN_TEST_TIMEOUT` (default 60 s), and the set of registered tests
+    is kept in this repository as `cmake/TetGenTestFiles.cmake`.
+-   Added a `.gitignore` covering makefile build artifacts (`tetgen`,
+    `libtet.a`, object files) and stray CTest output.
+
+## Version 1.5.1 (August 18, 2018)
+
+Upstream WIAS release (www.tetgen.org), identical to the source code on
+https://github.com/ufz/tetgen. No release notes were published upstream for
+this version; the following is derived from the source changes relative to
+1.5.0.
+
+-   Major refactoring of the `tetgenio` mesh data structure: new
+    topological connectivity arrays `point2tetlist`, `tet2facelist`,
+    `tet2edgelist` and `face2edgelist` were added, and the existing arrays
+    were renamed: `adjtetlist` became `face2tetlist` and `edgeadjtetlist`
+    became `edge2tetlist`.
+-   New switch `-H file.ele`: reads an additional tetrahedral mesh whose
+    cells are treated as holes of the domain.
+-   The `-D` switch now controls constrained Delaunay refinement
+    (`cdtrefine`); it accepts a refinement level `-D1..3` and a new `-Dl`
+    sub-switch that uses equatorial lenses.
+-   New facet angle tolerances: an overlap angle tolerance (default 0.1
+    degree) and a small angle tolerance (default 15 degrees), set via `-p`
+    sub-switches; the existing 179.9-degree tolerance was renamed to
+    `facet_separate_ang_tol`.
+-   Reversing the orientation of output tetrahedra moved from `-R` to
+    `-z1`; `-R` is now used for mesh coarsening only.
+-   The `-Y` sub-switches were renamed and redefined: `-Y#`
+    (`nobisect_nomerge`, default 1), `-Y/#` (`supsteiner_level`, default 2)
+    and the Steiner-point addition algorithm moved to `-Y//#`.
+-   Early support for the NEuMESH `.neu` input format (`NEU_MESH` input
+    object type); the reader is not yet active.
+-   The debug `assert` macros were removed from the code.
+-   Extensive internal refactoring of the boundary recovery and Delaunay
+    refinement algorithms (about 5,400 changed lines in `tetgen.cxx`).
+
 ## Version 1.5.0 (November 4, 2013)
 
 -   License switched to AGPLv3

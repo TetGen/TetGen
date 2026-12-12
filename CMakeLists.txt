@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.16)
 
 project(TetGen
-  VERSION 1.6.0
+  VERSION 1.5.2
   DESCRIPTION "A Quality Tetrahedral Mesh Generator and 3D Delaunay Triangulator"
   LANGUAGES CXX
 )

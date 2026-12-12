@@ -30065,7 +30065,7 @@ void tetgenmesh::outelements(tetgenio* out)
   int *tlist = NULL;
   long ntets;
   int firstindex, shift;
-  int pointindex, attribindex;
+  size_t pointindex, attribindex;
   int highorderindex = 11; 
   int elementnumber;
   int eextras;

@@ -251,4 +251,6 @@ set(TETGEN_TESTS
   "stp_surf/transmitter_1.hh.surf.mesh|-pY"
   "stp_surf/vh3148-ae22.surf.mesh|-pY"
   "stp_surf/vs_training.surf.mesh|-pY"
+  # --- deusrex/ ---
+  "deusrex/poc03_holes_wrap.poly|-p"
 )

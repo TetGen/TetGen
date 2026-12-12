@@ -2,3 +2,9 @@ build*/
 # Stray CTest output created when `ctest` is run from the repo root instead
 # of the build directory (see TESTING.md "Troubleshooting").
 /Testing/
+# Artifacts of the makefile, which builds in the source directory: the tetgen
+# executable, the library libtet.a, the object files and the API tool.
+/tetgen
+/libtet.a
+/random_hull_test
+*.o

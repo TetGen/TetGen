@@ -1,5 +1,21 @@
 # TetGen: Release Notes
 
+## Version 1.6.2 (December 13, 2026)
+
+-   Fixed integer overflow in memory allocation: item counts are now
+    cast to `size_t` before being multiplied by the item size, which
+    caused segfaults on very large meshes (#19).
+    Reported-by: Deus Rex research team <research@deusrex.ai>
+-   Use `size_t` for the point index in `outelements()`, fixing a
+    segfault when writing the element array of a 100-million-point
+    convex hull (#19, TetGen.jl#66).
+-   Fixed use as a library: `TETLIBRARY` is now a public property of the
+    `tet` CMake target, and the API takes const strings
+    (`tetrahedralize(const char*, ...)`, `parse_commandline(const char*)`)
+    (#18, @matrefeytontias).
+-   Build `predicates.cxx` with optimizations disabled (`/Od`) under MSVC
+    (#18, @matrefeytontias).
+
 ## Version 1.6.1 (September 16, 2026)
     (Mostly AI generated changelog)
 -   Various bug fixes

@@ -18,6 +18,7 @@ The following releases are provided:
 - [v1.5.1, 2018](https://codeberg.org/TetGen/TetGen/archive/v1.5.1.tar.gz): [AGPLv3 license](https://www.gnu.org/licenses/agpl-3.0.html)
 - [v1.6.0, 2020](https://codeberg.org/TetGen/TetGen/archive/v1.6.0.tar.gz): [AGPLv3 license](https://www.gnu.org/licenses/agpl-3.0.html)
 - [v1.6.1, 2026](https://codeberg.org/TetGen/TetGen/archive/v1.6.1.tar.gz): [AGPLv3 license](https://www.gnu.org/licenses/agpl-3.0.html)
+- [v1.6.2, 2026](https://codeberg.org/TetGen/TetGen/archive/v1.6.2.tar.gz): [AGPLv3 license](https://www.gnu.org/licenses/agpl-3.0.html)
   
 ## Documentation
 - Manuals are available in https://codeberg.org/TetGen/Manuals.

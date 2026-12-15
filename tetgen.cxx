@@ -76,12 +76,12 @@ bool tetgenio::load_node_call(FILE* infile, int markers, int uvflag,
   int i, j;
 
   // Initialize 'pointlist', 'pointattributelist', and 'pointmarkerlist'.
-  pointlist = new REAL[(size_t)numberofpoints * 3];
+  pointlist = new REAL[(INT64)numberofpoints * 3];
   if (pointlist == (REAL *) NULL) {
     terminatetetgen(NULL, 1);
   }
   if (numberofpointattributes > 0) {
-    pointattributelist = new REAL[(size_t)numberofpoints * numberofpointattributes];
+    pointattributelist = new REAL[(INT64)numberofpoints * numberofpointattributes];
     if (pointattributelist == (REAL *) NULL) {
       terminatetetgen(NULL, 1);
     }
@@ -289,7 +289,7 @@ bool tetgenio::load_edge(char* filebasename)
   stringptr = readnumberline(inputline, infile, inedgefilename);
   numberofedges = (int) strtol (stringptr, &stringptr, 0);
   if (numberofedges > 0) {
-    edgelist = new int[(size_t)numberofedges * 2];
+    edgelist = new int[(INT64)numberofedges * 2];
     if (edgelist == (int *) NULL) {
       terminatetetgen(NULL, 1);
     }
@@ -380,7 +380,7 @@ bool tetgenio::load_face(char* filebasename)
     markers = (int) strtol (stringptr, &stringptr, 0);
   }
   if (numberoftrifaces > 0) {
-    trifacelist = new int[(size_t)numberoftrifaces * 3];
+    trifacelist = new int[(INT64)numberoftrifaces * 3];
     if (trifacelist == (int *) NULL) {
       terminatetetgen(NULL, 1);
     }
@@ -491,13 +491,13 @@ bool tetgenio::load_tet(char* filebasename)
   }
 
   // Allocate memory for tetrahedra.
-  tetrahedronlist = new int[(size_t)numberoftetrahedra * numberofcorners]; 
+  tetrahedronlist = new int[(INT64)numberoftetrahedra * numberofcorners]; 
   if (tetrahedronlist == (int *) NULL) {
     terminatetetgen(NULL, 1);
   }
   // Allocate memory for output tetrahedron attributes if necessary.
   if (numberoftetrahedronattributes > 0) {
-    tetrahedronattributelist = new REAL[(size_t)numberoftetrahedra *
+    tetrahedronattributelist = new REAL[(INT64)numberoftetrahedra *
                                         numberoftetrahedronattributes];
     if (tetrahedronattributelist == (REAL *) NULL) {
       terminatetetgen(NULL, 1);
@@ -719,7 +719,7 @@ bool tetgenio::load_var(char* filebasename)
   }
   if (numberoffacetconstraints > 0) {
     // Initialize 'facetconstraintlist'.
-    facetconstraintlist = new REAL[(size_t)numberoffacetconstraints * 2];
+    facetconstraintlist = new REAL[(INT64)numberoffacetconstraints * 2];
     index = 0;
     for (i = 0; i < numberoffacetconstraints; i++) {
       stringptr = readnumberline(inputline, infile, varfilename);
@@ -761,7 +761,7 @@ bool tetgenio::load_var(char* filebasename)
   }
   if (numberofsegmentconstraints > 0) {
     // Initialize 'segmentconstraintlist'.
-    segmentconstraintlist = new REAL[(size_t)numberofsegmentconstraints * 3];
+    segmentconstraintlist = new REAL[(INT64)numberofsegmentconstraints * 3];
     index = 0;
     for (i = 0; i < numberofsegmentconstraints; i++) {
       stringptr = readnumberline(inputline, infile, varfilename);
@@ -850,7 +850,7 @@ bool tetgenio::load_mtr(char* filebasename)
   }
 
   // Allocate space for pointmtrlist.
-  pointmtrlist = new REAL[(size_t)numberofpoints * numberofpointmtrs];
+  pointmtrlist = new REAL[(INT64)numberofpoints * numberofpointmtrs];
   if (pointmtrlist == (REAL *) NULL) {
     terminatetetgen(NULL, 1);
   }
@@ -907,7 +907,7 @@ bool tetgenio::load_elem(char* filebasename)
     return false;
   }
 
-  refine_elem_list = new int[(size_t)elenum * 4];
+  refine_elem_list = new int[(INT64)elenum * 4];
   numberofrefineelems = elenum;
   
   int *idx, i;
@@ -1151,7 +1151,7 @@ bool tetgenio::load_poly(char* filebasename)
         // If this facet has hole pints defined, read them.
         if (f->numberofholes > 0) {
           // Initialize 'f->holelist'.
-          f->holelist = new REAL[(size_t)f->numberofholes * 3];
+          f->holelist = new REAL[(INT64)f->numberofholes * 3];
           // Read the holes' coordinates.
           index = 0;
           for (j = 1; j <= f->numberofholes; j++) {
@@ -1252,7 +1252,7 @@ bool tetgenio::load_poly(char* filebasename)
     }
     if (numberofholes > 0) {
       // Initialize 'holelist'.
-      holelist = new REAL[(size_t)numberofholes * 3];
+      holelist = new REAL[(INT64)numberofholes * 3];
       for (i = 0; i < 3 * numberofholes; i += 3) {
         stringptr = readnumberline(inputline, infile, infilename);
         stringptr = findnextnumber(stringptr);
@@ -1294,7 +1294,7 @@ bool tetgenio::load_poly(char* filebasename)
     }
     if (numberofregions > 0) {
       // Initialize 'regionlist'.
-      regionlist = new REAL[(size_t)numberofregions * 5];
+      regionlist = new REAL[(INT64)numberofregions * 5];
       index = 0;
       for (i = 0; i < numberofregions; i++) {
         stringptr = readnumberline(inputline, infile, infilename);
@@ -1414,7 +1414,7 @@ bool tetgenio::load_off(char* filebasename)
         // Allocate memory for 'tetgenio'
         if (nverts > 0) {
           numberofpoints = nverts;
-          pointlist = new REAL[(size_t)nverts * 3];
+          pointlist = new REAL[(INT64)nverts * 3];
           smallestidx = nverts + 1; // A bigger enough number.
         }
         if (nfaces > 0) {        
@@ -1594,7 +1594,7 @@ bool tetgenio::load_ply(char* filebasename)
               // Allocate memory for 'tetgenio'
               if (nverts > 0) {
                 numberofpoints = nverts;
-                pointlist = new REAL[(size_t)nverts * 3];
+                pointlist = new REAL[(INT64)nverts * 3];
                 smallestidx = nverts + 1; // A big enough index.
               }
             }
@@ -1834,7 +1834,7 @@ bool tetgenio::load_stl(char* filebasename)
       char header[80];
       if(!fread(header, sizeof(char), 80, fp)) break;
       unsigned int nfacets = 0;
-      size_t ret = fread(&nfacets, sizeof(unsigned int), 1, fp);
+      INT64 ret = fread(&nfacets, sizeof(unsigned int), 1, fp);
       bool swap = false;
       if(nfacets > 100000000){
         //Msg::Info("Swapping bytes from binary file");
@@ -1843,9 +1843,9 @@ bool tetgenio::load_stl(char* filebasename)
       }
       if(ret && nfacets){
         //points.resize(points.size() + 1);
-        char *data = new char[(size_t)nfacets * 50 * sizeof(char)];
-        ret = fread(data, sizeof(char), (size_t)nfacets * 50, fp);
-        if(ret == (size_t)nfacets * 50){
+        char *data = new char[(INT64)nfacets * 50 * sizeof(char)];
+        ret = fread(data, sizeof(char), (INT64)nfacets * 50, fp);
+        if(ret == (INT64)nfacets * 50){
           for(unsigned int i = 0; i < nfacets; i++) {
             float *xyz = (float *)&data[i * 50 * sizeof(char)];
             if(swap) SwapBytes((char*)xyz, sizeof(float), 12);
@@ -1875,7 +1875,7 @@ bool tetgenio::load_stl(char* filebasename)
     return false;
   }
   numberofpoints = nverts;
-  pointlist = new REAL[(size_t)nverts * 3];
+  pointlist = new REAL[(INT64)nverts * 3];
   for (i = 0; i < nverts; i++) {
     coord = (double *) fastlookup(plist, i);
     iverts = i * 3;
@@ -2000,7 +2000,7 @@ bool tetgenio::load_medit(char* filebasename, int istetmesh)
         // Allocate memory for 'tetgenio'
         if (nverts > 0) {
           numberofpoints = nverts;
-          pointlist = new REAL[(size_t)nverts * 3];
+          pointlist = new REAL[(INT64)nverts * 3];
         }
         // Read the follwoing node list.
         for (i = 0; i < nverts; i++) {
@@ -2053,7 +2053,7 @@ bool tetgenio::load_medit(char* filebasename, int istetmesh)
           numberoftetrahedra = ntets;
           numberofcorners = 4;
           numberoftetrahedronattributes = 1;
-          tetrahedronlist = new int[(size_t)ntets * 4];
+          tetrahedronlist = new int[(INT64)ntets * 4];
           tetrahedronattributelist = new REAL[ntets];
         }
       } // if (corners == 4)
@@ -2119,7 +2119,7 @@ bool tetgenio::load_medit(char* filebasename, int istetmesh)
               // facetlist has already been allocated. Enlarge arrays.
               // This happens when the surface mesh contains mixed cells.
               tmpflist = new tetgenio::facet[numberoffacets + nfaces];
-              tmpfmlist = new int[(size_t)numberoffacets + nfaces];
+              tmpfmlist = new int[(INT64)numberoffacets + nfaces];
               // Copy the data of old arrays into new arrays.
               for (i = 0; i < numberoffacets; i++) {
                 f = &(tmpflist[i]);
@@ -2142,7 +2142,7 @@ bool tetgenio::load_medit(char* filebasename, int istetmesh)
             if (corners == 3) {
               // It is a surface mesh of a tetrahedral mesh.
               numberoftrifaces = nfaces;
-              trifacelist = new int[(size_t)nfaces * 3];
+              trifacelist = new int[(INT64)nfaces * 3];
               trifacemarkerlist = new int[nfaces];
             }
           }
@@ -2335,7 +2335,7 @@ bool tetgenio::load_vtk(char* filebasename)
       sscanf(line, "%s %d %s", id, &nverts, fmt);
       if (nverts > 0) {
         numberofpoints = nverts;
-        pointlist = new REAL[(size_t)nverts * 3];
+        pointlist = new REAL[(INT64)nverts * 3];
         smallestidx = nverts + 1;
       }
 
@@ -4227,7 +4227,7 @@ char* tetgenmesh::arraypool::getblock(int objectindex)
     // Allocate the top array big enough to hold 'topindex', and NULL out
     //   its contents.
     newsize = topindex + 128;
-    toparray = (char **) malloc((size_t) newsize * sizeof(char *));
+    toparray = (char **) malloc((INT64) newsize * sizeof(char *));
     toparraylen = newsize;
     for (i = 0; i < newsize; i++) {
       toparray[i] = (char *) NULL;
@@ -4242,7 +4242,7 @@ char* tetgenmesh::arraypool::getblock(int objectindex)
     }
     // Allocate the new array, copy the contents, NULL out the rest, and
     //   free the old array.
-    newarray = (char **) malloc((size_t) newsize * sizeof(char *));
+    newarray = (char **) malloc((INT64) newsize * sizeof(char *));
     for (i = 0; i < toparraylen; i++) {
       newarray[i] = toparray[i];
     }
@@ -4260,7 +4260,7 @@ char* tetgenmesh::arraypool::getblock(int objectindex)
   block = toparray[topindex];
   if (block == (char *) NULL) {
     // Allocate a block at this index.
-    block = (char *) malloc((size_t) objectsperblock * objectbytes);
+    block = (char *) malloc((INT64) objectsperblock * objectbytes);
     toparray[topindex] = block;
     // Account for the memory.
     totalmemory += objectsperblock * objectbytes;
@@ -4604,7 +4604,7 @@ void tetgenmesh::makeindex2pointmap(point*& idx2verlist)
     printf("  Constructing mapping from indices to points.\n");
   }
 
-  idx2verlist = new point[(size_t)points->items + 1];
+  idx2verlist = new point[(INT64)points->items + 1];
 
   points->traversalinit();
   pointloop = pointtraverse();
@@ -4640,7 +4640,7 @@ void tetgenmesh::makepoint2submap(memorypool* pool, int*& idx2faclist,
   }
 
   // Initialize 'idx2faclist'.
-  idx2faclist = new int[(size_t)points->items + 1];
+  idx2faclist = new int[(INT64)points->items + 1];
   for (i = 0; i < points->items + 1; i++) idx2faclist[i] = 0;
 
   // Loop all subfaces, counter the number of subfaces incident at a vertex.
@@ -35853,14 +35853,14 @@ void tetgenmesh::outnodes(tetgenio* out)
     fprintf(outfile, "%ld  %d  %d  %d\n", points->items, 3, nextras, bmark);
   } else {
     // Allocate space for 'pointlist';
-    out->pointlist = new REAL[(size_t)points->items * 3];
+    out->pointlist = new REAL[(INT64)points->items * 3];
     if (out->pointlist == (REAL *) NULL) {
       printf("Error:  Out of memory.\n");
       terminatetetgen(this, 1);
     }
     // Allocate space for 'pointattributelist' if necessary;
     if (nextras > 0) {
-      out->pointattributelist = new REAL[(size_t)points->items * nextras];
+      out->pointattributelist = new REAL[(INT64)points->items * nextras];
       if (out->pointattributelist == (REAL *) NULL) {
         printf("Error:  Out of memory.\n");
         terminatetetgen(this, 1);
@@ -36046,7 +36046,7 @@ void tetgenmesh::outmetrics(tetgenio* out)
   } else {
     // Allocate space for 'pointmtrlist'.
     out->numberofpointmtrs = msize; 
-    out->pointmtrlist = new REAL[(size_t)points->items * msize];
+    out->pointmtrlist = new REAL[(INT64)points->items * msize];
     if (out->pointmtrlist == (REAL *) NULL) {
       terminatetetgen(this, 1);
     }
@@ -36153,7 +36153,7 @@ void tetgenmesh::outelements(tetgenio* out)
   int *tlist = NULL;
   long ntets;
   int firstindex, shift;
-  size_t pointindex, attribindex;
+  INT64 pointindex, attribindex;
   int highorderindex = 11; 
   int elementnumber;
   int eextras;
@@ -36186,14 +36186,14 @@ void tetgenmesh::outelements(tetgenio* out)
     fprintf(outfile, "%ld  %d  %d\n", ntets, b->order == 1 ? 4 : 10, eextras);
   } else {
     // Allocate memory for output tetrahedra.
-    out->tetrahedronlist = new int[(size_t)ntets * (b->order == 1 ? 4 : 10)];
+    out->tetrahedronlist = new int[(INT64)ntets * (b->order == 1 ? 4 : 10)];
     if (out->tetrahedronlist == (int *) NULL) {
       printf("Error:  Out of memory.\n");
       terminatetetgen(this, 1);
     }
     // Allocate memory for output tetrahedron attributes if necessary.
     if (eextras > 0) {
-      out->tetrahedronattributelist = new REAL[(size_t)ntets * eextras];
+      out->tetrahedronattributelist = new REAL[(INT64)ntets * eextras];
       if (out->tetrahedronattributelist == (REAL *) NULL) {
         printf("Error:  Out of memory.\n");
         terminatetetgen(this, 1);
@@ -36344,13 +36344,13 @@ void tetgenmesh::outfaces(tetgenio* out)
     fprintf(outfile, "%ld  %d\n", faces, !b->nobound);
   } else {
     // Allocate memory for 'trifacelist'.
-    out->trifacelist = new int[(size_t)faces * 3];
+    out->trifacelist = new int[(INT64)faces * 3];
     if (out->trifacelist == (int *) NULL) {
       printf("Error:  Out of memory.\n");
       terminatetetgen(this, 1);
     }
     if (b->order == 2) {
-      out->o2facelist = new int[(size_t)faces * 3];
+      out->o2facelist = new int[(INT64)faces * 3];
     }
     // Allocate memory for 'trifacemarkerlist' if necessary.
     if (!b->nobound) {
@@ -36362,7 +36362,7 @@ void tetgenmesh::outfaces(tetgenio* out)
     }
     if (b->neighout > 1) {
       // '-nn' switch.
-      out->face2tetlist = new int[(size_t)faces * 2];
+      out->face2tetlist = new int[(INT64)faces * 2];
       if (out->face2tetlist == (int *) NULL) {
         printf("Error:  Out of memory.\n");
         terminatetetgen(this, 1);
@@ -36375,7 +36375,7 @@ void tetgenmesh::outfaces(tetgenio* out)
 
   if (b->neighout > 1) { // -nn option
     // Output the tetrahedron-to-face map.
-    tet2facelist = new int[(size_t)ntets * 4];
+    tet2facelist = new int[(INT64)ntets * 4];
   }
 
   // Determine the first index (0 or 1).
@@ -36562,7 +36562,7 @@ void tetgenmesh::outhullfaces(tetgenio* out)
     fprintf(outfile, "%ld  0\n", hullsize);
   } else {
     // Allocate memory for 'trifacelist'.
-    out->trifacelist = new int[(size_t)hullsize * 3];
+    out->trifacelist = new int[(INT64)hullsize * 3];
     if (out->trifacelist == (int *) NULL) {
       printf("Error:  Out of memory.\n");
       terminatetetgen(this, 1);
@@ -36667,12 +36667,12 @@ void tetgenmesh::outsubfaces(tetgenio* out)
     fprintf(outfile, "%ld  %d\n", subfaces->items, !b->nobound);
   } else {
     // Allocate memory for 'trifacelist'.
-    out->trifacelist = new int[(size_t)subfaces->items * 3];
+    out->trifacelist = new int[(INT64)subfaces->items * 3];
     if (out->trifacelist == (int *) NULL) {
       terminatetetgen(this, 1);
     }
     if (b->order == 2) {
-      out->o2facelist = new int[(size_t)subfaces->items * 3];
+      out->o2facelist = new int[(INT64)subfaces->items * 3];
     }
     if (!b->nobound) {
       // Allocate memory for 'trifacemarkerlist'.
@@ -36683,7 +36683,7 @@ void tetgenmesh::outsubfaces(tetgenio* out)
     }
     if (b->neighout > 1) {
       // '-nn' switch.
-      out->face2tetlist = new int[(size_t)subfaces->items * 2];
+      out->face2tetlist = new int[(INT64)subfaces->items * 2];
       if (out->face2tetlist == (int *) NULL) {
         terminatetetgen(this, 1);
       }
@@ -36870,7 +36870,7 @@ void tetgenmesh::outedges(tetgenio* out)
   } else {
     // Allocate memory for 'edgelist'.
     out->numberofedges = int(meshedges);
-    out->edgelist = new int[(size_t)meshedges * 2];
+    out->edgelist = new int[(INT64)meshedges * 2];
     if (out->edgelist == (int *) NULL) {
       printf("Error:  Out of memory.\n");
       terminatetetgen(this, 1);
@@ -36889,7 +36889,7 @@ void tetgenmesh::outedges(tetgenio* out)
   if (b->neighout > 1) { // -nn option
     // Output the tetrahedron-to-edge map.
 	long tsize = tetrahedrons->items - hullsize;
-    tet2edgelist = new int[(size_t)tsize * 6];
+    tet2edgelist = new int[(INT64)tsize * 6];
   }
 
   // Determine the first index (0 or 1).
@@ -36997,7 +36997,7 @@ void tetgenmesh::outedges(tetgenio* out)
     if (b->facesout) { // -f option
       // Build the face-to-edge map (use the tet-to-edge map).
 	  long fsize = (tsize * 4l + hullsize) / 2l;
-	  int *face2edgelist = new int[(size_t)fsize * 3];
+	  int *face2edgelist = new int[(INT64)fsize * 3];
 
 	  tetrahedrons->traversalinit();
       tetloop.tet = tetrahedrontraverse();
@@ -37132,7 +37132,7 @@ void tetgenmesh::outsubsegments(tetgenio* out)
     fprintf(outfile, "%ld  1\n", subsegs->items);
   } else {
     // Allocate memory for 'edgelist'.
-    out->edgelist = new int[(size_t)subsegs->items * (b->order == 1 ? 2 : 3)];
+    out->edgelist = new int[(INT64)subsegs->items * (b->order == 1 ? 2 : 3)];
     if (out->edgelist == (int *) NULL) {
       terminatetetgen(this, 1);
     }
@@ -37276,7 +37276,7 @@ void tetgenmesh::outneighbors(tetgenio* out)
     fprintf(outfile, "%ld  %d\n", ntets, 4);
   } else {
     // Allocate memory for 'neighborlist'.
-    out->neighborlist = new int[(size_t)ntets * 4];
+    out->neighborlist = new int[(INT64)ntets * 4];
     if (out->neighborlist == (int *) NULL) {
       printf("Error:  Out of memory.\n");
       terminatetetgen(this, 1);
@@ -37382,7 +37382,7 @@ void tetgenmesh::outvoronoi(tetgenio* out)
   //   each tetrahedron (including hull tets).
 
   // Allocate the total space once.
-  indexarray = new int[(size_t)tetrahedrons->items * 10];
+  indexarray = new int[(INT64)tetrahedrons->items * 10];
 
   // Allocate space (10 integers) into each tetrahedron. It re-uses the slot
   //   for element markers, flags.
@@ -37422,7 +37422,7 @@ void tetgenmesh::outvoronoi(tetgenio* out)
   } else {
     // Allocate space for 'vpointlist'.
     out->numberofvpoints = (int) ntets;
-    out->vpointlist = new REAL[(size_t)out->numberofvpoints * 3];
+    out->vpointlist = new REAL[(INT64)out->numberofvpoints * 3];
     if (out->vpointlist == (REAL *) NULL) {
       terminatetetgen(this, 1);
     }
@@ -37932,7 +37932,7 @@ void tetgenmesh::outmesh2medit(char* mfilename)
   int *subdomains_facets_ori = NULL;
   int sub_count = 0; // Count the number of indexed subdomains.
   if (subdomains > 0) {
-    subdomains_facets = new int[(subdomains];
+    subdomains_facets = new int[subdomains];
     subdomains_facets_ori = new int[subdomains];
     for (i = 0; i < subdomains; i++) {
       subdomains_facets_ori[i] = 0; // initialise

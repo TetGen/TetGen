@@ -31,6 +31,13 @@
 
 #define REAL double  // #define REAL float
 
+// Certain calculations during input and output need guaranteed 64 bit integer size
+// in order to prevent early wrap-round.
+// As per c++11 standard and prior common practice, long long int is guaranteed to
+// have at least 64 bit, including 32bit systems. In practice it appears to be always
+// 64 bit.
+#define INT64 long long int
+
 // Maximum number of characters in a file name (including the null).
 
 #define FILENAMESIZE 1024

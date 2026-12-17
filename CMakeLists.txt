@@ -174,6 +174,32 @@ if(TETGEN_ENABLE_TESTING)
   set(TETGEN_TEST_TIMEOUT 60 CACHE STRING
     "CTest timeout in seconds for each TetGen test")
 
+  # --- API compatibility tests -------------------------------------------------
+
+  if(BUILD_TESTING)
+    add_executable(tetgen_test_api_char_ptr tests/test_api_char_ptr.cxx)
+    target_link_libraries(tetgen_test_api_char_ptr PRIVATE tet)
+    add_test(
+      NAME    "tetgen/api/char_ptr"
+      COMMAND tetgen_test_api_char_ptr
+    )
+    set_tests_properties("tetgen/api/char_ptr" PROPERTIES
+      TIMEOUT "${TETGEN_TEST_TIMEOUT}"
+      LABELS  "api"
+    )
+
+    add_executable(tetgen_test_api_const_char_ptr tests/test_api_const_char_ptr.cxx)
+    target_link_libraries(tetgen_test_api_const_char_ptr PRIVATE tet)
+    add_test(
+      NAME    "tetgen/api/const_char_ptr"
+      COMMAND tetgen_test_api_const_char_ptr
+    )
+    set_tests_properties("tetgen/api/const_char_ptr" PROPERTIES
+      TIMEOUT "${TETGEN_TEST_TIMEOUT}"
+      LABELS  "api"
+    )
+  endif()
+
   # --- Fetch test files and register tests ------------------------------------
 
   if(BUILD_TESTING AND TESTFILES_REPO)

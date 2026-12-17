@@ -760,8 +760,12 @@ public:
 
   // Command line parse routine.
   bool parse_commandline(int argc, const char **argv);
+  bool parse_commandline(int argc, char **argv);
   bool parse_commandline(const char *switches) {
     return parse_commandline(0, &switches);
+  }
+  bool parse_commandline(char *switches) {
+    return parse_commandline(0, const_cast<const char **>(&switches));
   }
 
   // Initialize all variables.
@@ -2577,6 +2581,8 @@ void tetrahedralize(tetgenbehavior *b, tetgenio *in, tetgenio *out,
 
 #ifdef TETLIBRARY
 void tetrahedralize(const char *switches, tetgenio *in, tetgenio *out,
+                    tetgenio *addin = NULL, tetgenio *bgmin = NULL);
+void tetrahedralize(char *switches, tetgenio *in, tetgenio *out,
                     tetgenio *addin = NULL, tetgenio *bgmin = NULL);
 
 #endif // #ifdef TETLIBRARY

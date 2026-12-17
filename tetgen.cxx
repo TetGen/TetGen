@@ -7,7 +7,7 @@
 //                                                                            //
 // A Quality Tetrahedral Mesh Generator and A 3D Delaunay Triangulator        //
 //                                                                            //
-// Version 1.6.1                                                              //
+// Version 1.6.3                                                              //
 // Copyright (C) 2002--2026                                                   //
 //                                                                            //
 // Hang Si                                                                    //
@@ -3115,8 +3115,8 @@ void tetgenbehavior::usage()
   printf("TetGen\n");
   printf("A Quality Tetrahedral Mesh Generator and 3D Delaunay ");
   printf("Triangulator\n");
-  printf("Version 1.6.1\n");
-  printf("August, 2026\n");
+  printf("Version 1.6.3\n");
+  printf("December, 2026\n");
   printf("\n");
   printf("Copyright (C) 2002 - 2026\n");
   printf("\n");
@@ -39108,7 +39108,7 @@ void tetrahedralize(const char *switches, tetgenio *in, tetgenio *out,
   tetgenio in, addin, bgmin;
 
   if (!b.quiet) {
-    printf("TetGen 1.6.1, July 2026");
+    printf("TetGen 1.6.3, December 2026");
     printf(".\n");
   }
   

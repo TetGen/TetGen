@@ -7,7 +7,7 @@
 //                                                                            //
 // A Quality Tetrahedral Mesh Generator and A 3D Delaunay Triangulator        //
 //                                                                            //
-// Version 1.6.1                                                              //
+// Version 1.6.3                                                              //
 // Copyright (C) 2002--2026                                                   //
 //                                                                            //
 // Hang Si                                                                    //

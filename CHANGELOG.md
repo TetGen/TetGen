@@ -1,5 +1,17 @@
 # TetGen: Release Notes
 
+## Version 1.6.3 (December 17, 2026)
+
+-   Use `INT64` (`long long int`) instead of `size_t` for allocation size
+    calculations and element output indices, ensuring at least 64-bit
+    arithmetic even on 32-bit systems (#23).
+    Reported-by: Deus Rex research team <research@deusrex.ai>
+-   Restore non-const `char*` overloads for `tetrahedralize()` and
+    `parse_commandline()` to preserve ABI compatibility while retaining
+    the const-string API introduced in 1.6.2 (#18).
+-   Add CTest API compatibility tests for both `char*` and `const char*`
+    interfaces.
+
 ## Version 1.6.2 (December 13, 2026)
 
 -   Fixed integer overflow in memory allocation: item counts are now

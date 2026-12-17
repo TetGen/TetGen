@@ -9,7 +9,7 @@ include(CMakePackageConfigHelpers)
 # Must precede most other commands; sets PROJECT_VERSION/PROJECT_NAME and
 # enables the C++ compiler.
 project(TetGen
-  VERSION 1.6.2
+  VERSION 1.6.3
   DESCRIPTION "A Quality Tetrahedral Mesh Generator and 3D Delaunay Triangulator"
   LANGUAGES CXX
 )

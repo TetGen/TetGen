@@ -3970,6 +3970,11 @@ bool tetgenbehavior::parse_commandline(int argc, const char **argv)
   return true;
 }
 
+bool tetgenbehavior::parse_commandline(int argc, char **argv)
+{
+  return parse_commandline(argc, const_cast<const char **>(argv));
+}
+
 //                                                                            //
 //                                                                            //
 //== behavior_cxx ============================================================//
@@ -39146,6 +39151,14 @@ void tetrahedralize(const char *switches, tetgenio *in, tetgenio *out,
 
 #endif // not TETLIBRARY
 }
+
+#ifdef TETLIBRARY
+void tetrahedralize(char *switches, tetgenio *in, tetgenio *out,
+                    tetgenio *addin, tetgenio *bgmin)
+{
+  tetrahedralize(const_cast<const char *>(switches), in, out, addin, bgmin);
+}
+#endif // TETLIBRARY
 
 //                                                                            //
 //                                                                            //
